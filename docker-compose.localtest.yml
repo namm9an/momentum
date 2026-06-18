@@ -1,0 +1,19 @@
+# Local verification only — runs Momentum alongside the existing planera-main
+# stack by remapping host ports. Internal service ports/proxy are unchanged.
+# !override replaces the base ports list (compose otherwise appends).
+# Not committed; delete after verification.
+services:
+  frontend:
+    ports: !override
+      - "3100:3000"
+  api:
+    ports: !override
+      - "8001:8000"
+    environment:
+      - EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+  db:
+    ports: !override
+      - "5433:5432"
+  redis:
+    ports: !override
+      - "6380:6379"

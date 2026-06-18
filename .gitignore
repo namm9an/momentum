@@ -1,0 +1,20 @@
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.DS_Store
+dist/
+build/
+
+# Knowledge graph (local only — do not push)
+graphify-out/
+
+# Project management docs (local only — do not push)
+master_plan.md
+worlog.md
+prompt_fixes.md
+
+# Celery runtime artifacts
+server/celerybeat-schedule
