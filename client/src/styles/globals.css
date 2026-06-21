@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode — clear 3-level depth: background → surface → surface-hover */
+    --background: #ffffff;
+    --surface: #f4f5f8;
+    --surface-hover: #ecedf3;
+    --surface-raised: #ffffff;
+    --border: #dde0eb;
+    --border-subtle: #ecedf3;
+    --border-hover: #c8cad9;
+    --text-primary: #0d0e14;
+    --text-secondary: #3c3f52;
+    --text-muted: #6e7087;
+    --text-placeholder: #9ea1b5;
+    --accent: #2563eb; /* Cobalt Blue */
+    --accent-hover: #1d4ed8;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+
+    /* Dark sidebar in light mode */
+    --sidebar-bg: #0f172a;
+    --sidebar-hover: #1e293b;
+    --sidebar-border: #1e293b;
+    --sidebar-text: #f8fafc;
+    --sidebar-text-muted: #94a3b8;
+    --sidebar-team-text: #93c5fd;
+    --sidebar-team-text-hover: #bfdbfe;
+
+    /* Semantic shadow scale */
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+    --shadow-2: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    --shadow-3: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    /* Rounded corners radius */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+  }
+
+  .dark {
+    /* Dark mode variables (High-contrast Zinc/Slate) */
+    --background: #08090a; /* True ink-black canvas */
+    --surface: #0c0d0e; /* Ultra-flat surface */
+    --surface-hover: #27272a; /* Zinc 800 */
+    --surface-raised: #18181b; /* raised off pure dark background */
+    --border: rgba(255, 255, 255, 0.06); /* Hairline white veil */
+    --border-subtle: #18181b;
+    --border-hover: #3f3f46;
+    --text-primary: #fafafa; /* Zinc 50 */
+    --text-secondary: #e4e4e7; /* Zinc 200 */
+    --text-muted: #a1a1aa; /* Zinc 400 - highly readable */
+    --text-placeholder: #52525b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+
+    /* Sidebar in dark mode */
+    --sidebar-bg: #09090b;
+    --sidebar-hover: #18181b;
+    --sidebar-border: #18181b;
+    --sidebar-text: #fafafa;
+    --sidebar-text-muted: #a1a1aa;
+    --sidebar-team-text: #60a5fa;
+    --sidebar-team-text-hover: #93c5fd;
+  }
+
+
+  * {
+    box-sizing: border-box;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  /* Don't animate transforms / opacity — breaks DnD & animations */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, box-shadow, opacity;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  /* Keyboard-only focus indicator. Buttons/selects that strip the native
+     outline (focus:outline-none) still get a visible ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+}
+
+@layer components {
+  /* Consistent styled select — removes native arrow, adds custom chevron via bg SVG */
+  .select-app {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    padding-right: 1.5rem !important;
+  }
+
+  .card-app {
+    background-color: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+    transition: box-shadow 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+
+  .card-app:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-2);
+  }
+
+  /* Flat, shadow-free card for high-density Linear-style surfaces */
+  .card-premium {
+    background-color: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: border-color 150ms ease;
+  }
+
+  .card-premium:hover {
+    border-color: var(--border-hover);
+  }
+
+  .tabular-nums {
+    font-feature-settings: 'tnum' 1;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+.animate-shimmer {
+  animation: shimmer 1.4s ease-in-out infinite;
+  background: linear-gradient(
+    90deg,
+    var(--surface-hover) 25%,
+    var(--border) 50%,
+    var(--surface-hover) 75%
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 150ms ease-out both;
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in-right {
+  animation: slide-in-right 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes modal-backdrop-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes modal-panel-in {
+  from { opacity: 0; transform: scale(0.93) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes modal-panel-out {
+  from { opacity: 1; transform: scale(1) translateY(0); }
+  to   { opacity: 0; transform: scale(0.93) translateY(12px); }
+}
+.animate-modal-backdrop-in  { animation: modal-backdrop-in  180ms ease-out both; }
+.animate-modal-backdrop-out { animation: modal-backdrop-out 140ms ease-in  both; }
+.animate-modal-panel-in     { animation: modal-panel-in     220ms cubic-bezier(0.34,1.56,0.64,1) both; }
+.animate-modal-panel-out    { animation: modal-panel-out    140ms ease-in  both; }
+
+/* Glassmorphic modal panel — adapts to light + dark mode */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.8);
+  border-radius: 20px;
+}
+.dark .glass-panel {
+  background: rgba(15, 15, 25, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  border-radius: 20px;
+}
