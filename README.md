@@ -162,21 +162,13 @@ Full step-by-step guide is in [DEPLOY.md](./DEPLOY.md). Short version:
 # On your local machine — sync code to the server (excludes .env, node_modules)
 rsync -avz --delete \
   --exclude '.env' --exclude 'node_modules' --exclude '__pycache__' \
-  ./ root@164.52.217.99:/root/momentum/
+  ./ root@<YOUR_SERVER_IP>:/root/momentum/
 
 # On the server
-ssh root@164.52.217.99
+ssh root@<YOUR_SERVER_IP>
 cd /root/momentum
 docker compose -f docker-compose.prod.yml up --build -d
 ```
 
 The production stack runs nginx on port 80, which proxies `/api/` and `/ws/` to Daphne, and serves the React build as static files.
 
----
-
-## Notes
-
-- **OTP codes are never returned in API responses** — they are sent by email only
-- **Triage rules**: a task appears in triage when `assignee_id` is null (State B/C) or has no epic. Assign it or link it to an epic to clear it from triage
-- **WebSockets** are used for real-time board updates and notifications — handled by Django Channels via the `realtime` app
-- The `.env` file is git-ignored; never commit it
